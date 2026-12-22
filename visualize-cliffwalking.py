@@ -4,7 +4,7 @@ import base64
 from IPython.display import HTML
 
 # Create environment with video recording wrapper
-env = gym.make("CliffWalking-v1",render_mode="rgb_array")
+env = gym.make("CliffWalking-v1" ,render_mode="rgb_array")
 env = gym.wrappers.RecordVideo(env , video_folder="videos", episode_trigger =lambda x: True)
 
 def  save_video_of_optimal_policy(env, Q):
@@ -18,7 +18,7 @@ def  save_video_of_optimal_policy(env, Q):
         done = terminated or truncated
 
     env.close()
-    return "videos"  # this is the folder containing video
+    return "videos"  #this is the folderr containing video
 
 def show_video(video_folder):
     import os
