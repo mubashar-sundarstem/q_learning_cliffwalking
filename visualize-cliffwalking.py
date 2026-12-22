@@ -4,13 +4,12 @@ import base64
 from IPython.display import HTML
 
 # Create environment with video recording wrapper
-env = gym.make("CliffWalking-v1" ,render_mode="rgb_array")
-env = gym.wrappers.RecordVideo(env , video_folder="videos", episode_trigger =lambda x: True)
+env = gym.make("CliffWalking-v1" ,render_mode ="rgb_array")
+env = gym.wrappers.RecordVideo(env , video_folder = "videos", episode_trigger =lambda x: True)
 
 def  save_video_of_optimal_policy(env, Q):
     state , info = env.reset()
     done = False
-
     while not done:
         action = np.argmax(Q[state])
         next_state , reward, terminated, truncated, _ = env.step(action)
@@ -24,7 +23,6 @@ def show_video(video_folder):
     import os
 
     from pathlib import Path
-
     # Get the latest video file
     video_path = sorted(Path(video_folder).glob("*.mp4"))[-1]
     mp4 = open(video_path, 'rb').read()
